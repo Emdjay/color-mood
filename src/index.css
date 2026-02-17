@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-surface-0 text-text-primary font-body m-0 p-0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(232, 164, 74, 0.3);
+  }
+
+  input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  input[type="color"]::-webkit-color-swatch {
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+  }
+
+  input[type="color"]::-moz-color-swatch {
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface-1/85 backdrop-blur-2xl border border-border-subtle rounded-2xl;
+  }
+
+  .control-btn {
+    @apply px-3.5 py-2 rounded-xl text-sm font-medium font-body
+           transition-all duration-200 cursor-pointer select-none
+           border border-transparent;
+  }
+
+  .control-btn-active {
+    @apply bg-white/10 text-text-primary border-border-strong;
+  }
+
+  .control-btn-inactive {
+    @apply text-text-secondary hover:text-text-primary hover:bg-white/[0.04];
+  }
+
+  .swatch-hover-info {
+    @apply absolute inset-0 flex flex-col items-center justify-center
+           opacity-0 transition-opacity duration-200;
+  }
+
+  .swatch-container:hover .swatch-hover-info {
+    opacity: 1;
+  }
+
+  .toast-enter {
+    animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .toast-exit {
+    animation: toastOut 0.25s ease-in forwards;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@keyframes toastIn {
+  from { transform: translateY(100%) scale(0.95); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes toastOut {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to   { transform: translateY(100%) scale(0.95); opacity: 0; }
+}
+
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.palette-fade-in {
+  animation: fadeScale 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Blob drift animations ─── */
+@keyframes blobDrift1 {
+  0%   { transform: translate(-50%, -50%) translate(0, 0); }
+  33%  { transform: translate(-50%, -50%) translate(60px, -40px); }
+  66%  { transform: translate(-50%, -50%) translate(-30px, 50px); }
+  100% { transform: translate(-50%, -50%) translate(40px, 20px); }
+}
+
+@keyframes blobDrift2 {
+  0%   { transform: translate(-50%, -50%) translate(0, 0); }
+  25%  { transform: translate(-50%, -50%) translate(-50px, 30px); }
+  50%  { transform: translate(-50%, -50%) translate(30px, 60px); }
+  75%  { transform: translate(-50%, -50%) translate(50px, -20px); }
+  100% { transform: translate(-50%, -50%) translate(-20px, -40px); }
+}
+
+@keyframes blobDrift3 {
+  0%   { transform: translate(-50%, -50%) translate(0, 0); }
+  50%  { transform: translate(-50%, -50%) translate(-70px, -30px); }
+  100% { transform: translate(-50%, -50%) translate(40px, 50px); }
+}
