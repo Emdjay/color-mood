@@ -359,6 +359,10 @@ export default function App() {
 
           {/* ─── Feature Panels ─── */}
 
+          <Section title="Extract from Image" defaultOpen={false}>
+            <ImageExtractor onExtract={handleImageExtract} onToast={showToast} />
+          </Section>
+
           <Section title="Shade & Tint Ramps" defaultOpen={false}>
             <ShadeRamp colors={colors} format={colorFormat} onToast={showToast} />
           </Section>
@@ -373,10 +377,6 @@ export default function App() {
 
           <Section title="Live Preview" defaultOpen={true}>
             <LivePreview colors={colors} activeMood={activeMood} fontOverride={fontOverride} />
-          </Section>
-
-          <Section title="Extract from Image" defaultOpen={false}>
-            <ImageExtractor onExtract={handleImageExtract} onToast={showToast} />
           </Section>
         </div>
       </main>
