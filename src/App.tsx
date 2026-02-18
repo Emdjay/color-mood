@@ -262,7 +262,7 @@ export default function App() {
       <PaletteBlobs colors={colors} />
 
       {/* ─── Header ─── */}
-      <header className="relative z-20 border-b border-border-subtle">
+      <header className="relative z-20 border-b border-border-subtle bg-surface-0/90 backdrop-blur-xl">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
@@ -382,7 +382,7 @@ export default function App() {
       </main>
 
       {/* ─── Footer ─── */}
-      <footer className="relative z-10 border-t border-border-subtle">
+      <footer className="relative z-10 border-t border-border-subtle bg-surface-0/90 backdrop-blur-xl">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <p className="text-xs text-text-tertiary">
             Color Mood &mdash; 6 harmonies &middot; 4 styles &middot; 8 formats

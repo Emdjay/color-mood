@@ -29,7 +29,7 @@ export default {
         text: {
           primary: '#f0f0f2',
           secondary: '#8e8e99',
-          tertiary: '#5a5a66',
+          tertiary: '#7a7a88',
         },
       },
       borderRadius: {
